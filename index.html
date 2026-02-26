@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&family=Young+Serif&display=swap"
+      rel="stylesheet"
+    />
+    <title>Frontend Mentor | Results summary component</title>
+
+    <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: "Hanken Grotesk", sans-serif;
+        letter-spacing: 0;
+        line-height: 1.3;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #f3f4fd;
+      }
+      .results-summary {
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 0;
+      }
+      .result {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        background-color: white;
+      }
+      .top-number {
+        font-size: 56px;
+        color: white;
+        font-weight: bold;
+        line-height: 1;
+      }
+      .bottom-number {
+        color: #cac9ff;
+        font-size: 16px;
+        font-weight: bold;
+        opacity: 52.68%;
+      }
+      .great {
+        text-align: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 24px;
+      }
+      .great-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .great-content {
+        text-align: center;
+        color: #cac9ff;
+        font-weight: 400;
+        font-size: 16px;
+      }
+      .summary-all {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .summary {
+        font-weight: bold;
+        font-size: 18px;
+        color: #303b59;
+      }
+      .summary-option {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .summary-grid {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        padding: 17.5px 16px;
+        border-radius: 12px;
+      }
+      .bg1 {
+        background-color: #fff6f6;
+      }
+      .bg2 {
+        background-color: #fffbf4;
+      }
+      .bg3 {
+        background-color: #f2fcf9;
+      }
+      .bg4 {
+        background-color: #f3f4fd;
+      }
+      .value {
+        font-weight: 700;
+        font-size: 16px;
+        color: #303b59;
+      }
+      .value-opacity {
+        opacity: 0.5;
+      }
+      .label {
+        display: flex;
+        align-items: center;
+        font-size: 16px;
+      }
+      .la1 {
+        color: #ff5555;
+      }
+      .label.la1::before {
+        content: "";
+        width: 20px;
+        height: 20px;
+        margin-right: 16px;
+        /* background-color: currentColor; */
+        background: url("./assets/images/icon-reaction.svg") no-repeat center /
+          contain;
+      }
+      .la2 {
+        color: #ffb21e;
+      }
+      .label.la2::before {
+        content: "";
+        width: 20px;
+        height: 20px;
+        margin-right: 16px;
+        /* background-color: currentColor; */
+        background: url("./assets/images/icon-memory.svg") no-repeat center /
+          contain;
+      }
+      .la3 {
+        color: #00bb8f;
+      }
+      .label.la3::before {
+        content: "";
+        width: 20px;
+        height: 20px;
+        margin-right: 16px;
+        /* background-color: currentColor; */
+        background: url("./assets/images/icon-verbal.svg") no-repeat center /
+          contain;
+      }
+      .la4 {
+        color: #1125d6;
+      }
+      .label.la4::before {
+        content: "";
+        width: 20px;
+        height: 20px;
+        margin-right: 16px;
+        /* background-color: currentColor; */
+        background: url("./assets/images/icon-visual.svg") no-repeat center /
+          contain;
+      }
+      .continue-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        background-color: #303b59;
+        height: 56px;
+        border-radius: 128px;
+        font-size: 18px;
+        font-weight: bold;
+      }
+      @media (max-width: 767px) {
+        .result {
+          height: 100vh;
+        }
+        .results-summary {
+          height: unset;
+        }
+
+        .result-section {
+          background: linear-gradient(to bottom, #7755ff, #2f2ce9);
+          display: flex;
+          width: 100vw;
+          border-radius: 0 0 32px 32px;
+          justify-content: center;
+          align-items: center;
+          padding: 32px;
+          gap: 24px;
+        }
+        .result-content {
+          width: 260px;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          gap: 24px;
+        }
+        .your-result {
+          font-weight: 700;
+          font-size: 18px;
+          color: #cac9ff;
+        }
+        .score-container {
+          display: flex;
+          width: 140px;
+          height: 140px;
+          border-radius: 100%;
+          background: linear-gradient(to bottom, #4d21c9, rgba(37, 33, 201, 0));
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          gap: 0;
+        }
+        .summary-all {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          margin: 0 30px;
+        }
+        .summary-section {
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          gap: 24px;
+          padding: 0 30px 30px;
+        }
+      }
+      @media (min-width: 768px) and (max-width: 1024px) {
+        .result {
+          display: flex;
+          flex-direction: row;
+          justify-content: center;
+          align-items: center;
+          border-radius: 32px;
+          gap: 0;
+        }
+        .result-section {
+          background: linear-gradient(to bottom, #7755ff, #2f2ce9);
+          display: flex;
+          width: 338px;
+          border-radius: 32px;
+          padding: 45px 69px;
+          gap: 24px;
+          justify-content: center;
+          align-items: center;
+        }
+        .result-content {
+          width: 200px;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          gap: 32px;
+        }
+        .your-result {
+          font-weight: 700;
+          font-size: 24px;
+          color: #cac9ff;
+        }
+        .score-container {
+          display: flex;
+          width: 200px;
+          height: 200px;
+          border-radius: 100%;
+          background: linear-gradient(to bottom, #4d21c9, rgba(37, 33, 201, 0));
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          gap: 0;
+        }
+        .top-number {
+          font-size: 56px;
+          color: white;
+          font-weight: bold;
+          line-height: 1;
+        }
+        .bottom-number {
+          font-size: 18px;
+        }
+        .great {
+          font-size: 32px;
+        }
+        .great-group {
+          gap: 16px;
+        }
+        .great-content {
+          font-size: 18px;
+        }
+        .summary-section {
+          display: flex;
+          flex-direction: column;
+          gap: 24px;
+          padding: 0 30px 30px;
+        }
+        .summary-all {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          padding: 44.5px 39.64px;
+        }
+        .summary-section {
+          width: 268.72px;
+          display: flex;
+          flex-direction: column;
+          gap: 24px;
+          padding: 0;
+        }
+      }
+      @media (min-width: 1024px) {
+        .result {
+          display: flex;
+          flex-direction: row;
+          justify-content: center;
+          align-items: center;
+          border-radius: 32px;
+          gap: 0;
+        }
+        .result-section {
+          background: linear-gradient(to bottom, #7755ff, #2f2ce9);
+          display: flex;
+          width: 368px;
+          border-radius: 32px;
+          padding: 45px 69px;
+          gap: 24px;
+          justify-content: center;
+          align-items: center;
+        }
+        .result-content {
+          width: 200px;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          gap: 32px;
+        }
+        .your-result {
+          font-weight: 700;
+          font-size: 24px;
+          color: #cac9ff;
+        }
+        .score-container {
+          display: flex;
+          width: 200px;
+          height: 200px;
+          border-radius: 100%;
+          background: linear-gradient(to bottom, #4d21c9, rgba(37, 33, 201, 0));
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          gap: 0;
+        }
+        .top-number {
+          font-size: 56px;
+          color: white;
+          font-weight: bold;
+          line-height: 1;
+        }
+        .bottom-number {
+          font-size: 18px;
+        }
+        .great {
+          font-size: 32px;
+        }
+        .great-group {
+          gap: 16px;
+        }
+        .great-content {
+          font-size: 18px;
+        }
+        .summary-section {
+          display: flex;
+          flex-direction: column;
+          gap: 24px;
+          padding: 0 30px 30px;
+        }
+        .summary-all {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          padding: 44.5px 39.64px;
+        }
+        .summary-section {
+          width: 268.72px;
+          display: flex;
+          flex-direction: column;
+          gap: 24px;
+          padding: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="results-summary">
+      <div class="result">
+        <div class="result-section">
+          <div class="result-content">
+            <div class="your-result">Your Result</div>
+            <div class="score-container">
+              <div class="top-number">76</div>
+              <div class="bottom-number">of 100</div>
+            </div>
+            <div class="great-group">
+              <div class="great">Great</div>
+              <div class="great-content">
+                You scored higher than 65% of the people who have taken these
+                tests.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="summary-all">
+          <div class="summary-section">
+            <div>Summary</div>
+            <div class="summary-option">
+              <div class="summary-grid bg1">
+                <div class="label la1">Reaction</div>
+                <div class="value">
+                  80 <span class="value-opacity">/ 100</span>
+                </div>
+              </div>
+              <div class="summary-grid bg2">
+                <div class="label la2">Memory</div>
+                <div class="value">
+                  92
+                  <span class="value-opacity">/ 100</span>
+                </div>
+              </div>
+              <div class="summary-grid bg3">
+                <div class="label la3">Verbal</div>
+                <div class="value">
+                  61
+                  <span class="value-opacity">/ 100</span>
+                </div>
+              </div>
+              <div class="summary-grid bg4">
+                <div class="label la4">Visual</div>
+                <div class="value">
+                  72 <span class="value-opacity">/ 100</span>
+                </div>
+              </div>
+            </div>
+            <div class="continue-bottom">Continue</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
